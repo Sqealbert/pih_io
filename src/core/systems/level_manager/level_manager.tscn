@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ce65apry6psoi"]
+
+[ext_resource type="Script" uid="uid://b2cuh5mwkvhsy" path="res://src/core/systems/level_manager/level_manager.gd" id="1_pll3o"]
+[ext_resource type="Script" uid="uid://cmi5bwgl3fav2" path="res://src/levels/level_data.gd" id="2_pll3o"]
+[ext_resource type="Resource" uid="uid://c77kyv3t8sw8j" path="res://src/levels/test_level_1/test_level_1.tres" id="3_pll3o"]
+[ext_resource type="Resource" uid="uid://mm1dbyax431h" path="res://src/levels/test_level_2/test_level_2.tres" id="4_qwdfq"]
+
+[node name="LevelManager" type="Node" unique_id=717426482]
+script = ExtResource("1_pll3o")
+levels = Array[ExtResource("2_pll3o")]([ExtResource("3_pll3o"), ExtResource("4_qwdfq")])

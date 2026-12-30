@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GunData" format=3 uid="uid://bmuh1veobit7n"]
+
+[ext_resource type="Script" uid="uid://5trfwfo1raws" path="res://src/gameplay/shooting/gun/gun_data/gun_data.gd" id="1_8mm2n"]
+[ext_resource type="AudioStream" uid="uid://dws7aqx70eh8j" path="res://assets/placeholder_assets/pistol.mp3" id="1_36pif"]
+[ext_resource type="Texture2D" uid="uid://dhog43ayq463d" path="res://assets/placeholder_assets/pistol.png" id="3_cxcm4"]
+
+[resource]
+script = ExtResource("1_8mm2n")
+texture = ExtResource("3_cxcm4")
+gun_sound = ExtResource("1_36pif")
+texture_flip_h = true
+speed = 1000.0
+damage = 10
+metadata/_custom_type_script = "uid://5trfwfo1raws"

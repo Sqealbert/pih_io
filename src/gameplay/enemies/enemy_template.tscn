@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://do7mr5buf74fx"]
+
+[ext_resource type="Script" uid="uid://pdnwa6vnv6o8" path="res://src/gameplay/enemies/base_enemy.gd" id="1_d6h1r"]
+[ext_resource type="Script" uid="uid://bqt6ttp6ubahh" path="res://src/gameplay/state_machine/state_machine.gd" id="2_6utov"]
+
+[node name="EnemyTemplate" type="CharacterBody2D" unique_id=939433135]
+script = ExtResource("1_d6h1r")
+metadata/_custom_type_script = "uid://pdnwa6vnv6o8"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1882774571]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1468464174]
+
+[node name="StateMachine" type="Node" parent="." unique_id=14718060]
+script = ExtResource("2_6utov")
+metadata/_custom_type_script = "uid://bqt6ttp6ubahh"
+
+[node name="Components" type="Node" parent="." unique_id=2123637050]

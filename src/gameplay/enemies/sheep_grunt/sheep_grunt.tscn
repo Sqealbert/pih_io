@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://rgqul0tnipdy"]
+
+[ext_resource type="Script" uid="uid://pdnwa6vnv6o8" path="res://src/gameplay/enemies/base_enemy.gd" id="1_nvfq6"]
+[ext_resource type="Texture2D" uid="uid://ivw5lk5j6jtx" path="res://assets/placeholder_assets/clanker_sheep.png" id="1_udo6u"]
+[ext_resource type="Script" uid="uid://bbui50dvmi8we" path="res://src/components/health_component.gd" id="2_iu28g"]
+[ext_resource type="Script" uid="uid://bqt6ttp6ubahh" path="res://src/gameplay/state_machine/state_machine.gd" id="2_xh2k6"]
+[ext_resource type="Script" uid="uid://bvos3m2syny3u" path="res://src/gameplay/enemies/states/enemy_wander.gd" id="3_44nts"]
+[ext_resource type="Script" uid="uid://bhidghno3n5qm" path="res://src/components/movement_component.gd" id="3_udo6u"]
+[ext_resource type="Script" uid="uid://bafl4h0r6epna" path="res://src/components/enemy_input_component.gd" id="4_44nts"]
+[ext_resource type="Script" uid="uid://c7fts345mmsvw" path="res://src/gameplay/enemies/states/chase_player.gd" id="5_26wyj"]
+[ext_resource type="Script" uid="uid://l2gkudexuf7g" path="res://src/components/detection_component.gd" id="9_d58vd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44nts"]
+size = Vector2(166, 198)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_26wyj"]
+radius = 348.03592
+
+[node name="SheepGrunt" type="CharacterBody2D" unique_id=217235771 node_paths=PackedStringArray("component_container", "state_machine")]
+script = ExtResource("1_nvfq6")
+component_container = NodePath("Components")
+state_machine = NodePath("StateMachine")
+metadata/_custom_type_script = "uid://pdnwa6vnv6o8"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1882774571]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_udo6u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1468464174]
+visible = false
+position = Vector2(3, 2)
+shape = SubResource("RectangleShape2D_44nts")
+
+[node name="StateMachine" type="Node" parent="." unique_id=14718060 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_xh2k6")
+initial_state = NodePath("EnemyWander")
+metadata/_custom_type_script = "uid://bqt6ttp6ubahh"
+
+[node name="EnemyWander" type="Node" parent="StateMachine" unique_id=2050246194 node_paths=PackedStringArray("wander_timer")]
+script = ExtResource("3_44nts")
+wander_timer = NodePath("../../Timers/WanderTimer")
+
+[node name="ChasePlayer" type="Node" parent="StateMachine" unique_id=899575954]
+script = ExtResource("5_26wyj")
+
+[node name="Components" type="Node" parent="." unique_id=2123637050]
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=262675627]
+script = ExtResource("2_iu28g")
+metadata/_custom_type_script = "uid://bbui50dvmi8we"
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=1851312196]
+script = ExtResource("3_udo6u")
+speed = 200
+metadata/_custom_type_script = "uid://bhidghno3n5qm"
+
+[node name="EnemyInputComponent" type="Node" parent="Components" unique_id=1796250431]
+script = ExtResource("4_44nts")
+metadata/_custom_type_script = "uid://bafl4h0r6epna"
+
+[node name="DetectionComponent" type="Area2D" parent="Components" unique_id=1487003693]
+script = ExtResource("9_d58vd")
+metadata/_custom_type_script = "uid://l2gkudexuf7g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/DetectionComponent" unique_id=526849278]
+shape = SubResource("CircleShape2D_26wyj")
+
+[node name="Timers" type="Node" parent="." unique_id=1823675955]
+
+[node name="WanderTimer" type="Timer" parent="Timers" unique_id=1157405822]
+autostart = true

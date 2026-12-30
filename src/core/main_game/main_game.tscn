@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://des2s56kh852k"]
+
+[ext_resource type="Script" uid="uid://dyqliltwdksid" path="res://src/core/main_game/main_game.gd" id="1_6yl8a"]
+[ext_resource type="PackedScene" uid="uid://ce65apry6psoi" path="res://src/core/systems/level_manager/level_manager.tscn" id="2_6n4xl"]
+
+[node name="MainGame" type="Node" unique_id=372515372]
+process_mode = 3
+script = ExtResource("1_6yl8a")
+
+[node name="Systems" type="Node" parent="." unique_id=541339421]
+
+[node name="LevelManager" parent="Systems" unique_id=717426482 node_paths=PackedStringArray("level_container") instance=ExtResource("2_6n4xl")]
+level_container = NodePath("../../World/LevelRoot")
+
+[node name="World" type="Node2D" parent="." unique_id=884555890]
+process_mode = 1
+
+[node name="LevelRoot" type="Node2D" parent="World" unique_id=1677011047]
+
+[node name="EntityRoot" type="Node2D" parent="World" unique_id=469920279]
+
+[node name="EffectRoot" type="Node2D" parent="World" unique_id=1587895613]

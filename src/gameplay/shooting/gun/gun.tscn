@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cgmcj0yvjpci5"]
+
+[ext_resource type="Script" uid="uid://b80ln1oyghm8w" path="res://src/gameplay/shooting/gun/gun.gd" id="1_fjnj2"]
+
+[sub_resource type="Resource" id="Resource_teh4p"]
+metadata/__load_path__ = "res://scenes/bullet/bullet.tscn"
+
+[node name="Gun" type="Node2D" unique_id=1254343363 node_paths=PackedStringArray("sprite", "shoot_cooldown", "muzzle", "shoot_sound")]
+script = ExtResource("1_fjnj2")
+bullet_scene = SubResource("Resource_teh4p")
+sprite = NodePath("Sprite2D")
+shoot_cooldown = NodePath("ShootCooldown")
+muzzle = NodePath("Marker2D")
+shoot_sound = NodePath("ShootSound")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1839521091]
+scale = Vector2(0.075, 0.075)
+flip_h = true
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1450229406]
+position = Vector2(59, -33)
+
+[node name="ShootCooldown" type="Timer" parent="." unique_id=942240540]
+one_shot = true
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=1180223081]
+max_polyphony = 5

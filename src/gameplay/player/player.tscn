@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bcgb66fcwstv8"]
+
+[ext_resource type="Script" uid="uid://qkp0edlwcwv1" path="res://src/gameplay/player/player.gd" id="1_64h4j"]
+[ext_resource type="Texture2D" uid="uid://d1fmy1jueywuw" path="res://assets/placeholder_assets/pih.png" id="1_kh5p4"]
+[ext_resource type="Script" uid="uid://bqt6ttp6ubahh" path="res://src/gameplay/state_machine/state_machine.gd" id="3_k2146"]
+[ext_resource type="Script" uid="uid://diqnj8mv3fo85" path="res://src/gameplay/player/states/player_move.gd" id="4_sjr3t"]
+[ext_resource type="Script" uid="uid://4ql4x204b52q" path="res://src/components/player_input_component.gd" id="5_dxsvo"]
+[ext_resource type="Script" uid="uid://bhidghno3n5qm" path="res://src/components/movement_component.gd" id="6_dxsvo"]
+[ext_resource type="PackedScene" uid="uid://cgmcj0yvjpci5" path="res://src/gameplay/shooting/gun/gun.tscn" id="7_kjyqo"]
+[ext_resource type="Script" uid="uid://6a6srojgh7ip" path="res://src/components/mouse_target_component.gd" id="7_rdc6l"]
+[ext_resource type="Resource" uid="uid://bmuh1veobit7n" path="res://src/gameplay/shooting/gun/gun_data/pistol/pistol.tres" id="8_uia4o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64h4j"]
+size = Vector2(149, 167)
+
+[node name="Player" type="CharacterBody2D" unique_id=1803189130 node_paths=PackedStringArray("state_machine", "component_container", "gun") groups=["player"]]
+script = ExtResource("1_64h4j")
+state_machine = NodePath("StateMachine")
+component_container = NodePath("Components")
+gun = NodePath("Gun")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1918927481]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_kh5p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2113285587]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_64h4j")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1293211668 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_k2146")
+initial_state = NodePath("PlayerMove")
+metadata/_custom_type_script = "uid://bqt6ttp6ubahh"
+
+[node name="PlayerMove" type="Node" parent="StateMachine" unique_id=1659857538 node_paths=PackedStringArray("player")]
+script = ExtResource("4_sjr3t")
+player = NodePath("../..")
+
+[node name="Components" type="Node" parent="." unique_id=1465342447]
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=250444529]
+unique_name_in_owner = true
+script = ExtResource("6_dxsvo")
+speed = 300
+metadata/_custom_type_script = "uid://bhidghno3n5qm"
+
+[node name="PlayerInputComponent" type="Node" parent="Components" unique_id=694131508]
+unique_name_in_owner = true
+script = ExtResource("5_dxsvo")
+metadata/_custom_type_script = "uid://4ql4x204b52q"
+
+[node name="MouseTargetComponent" type="Node2D" parent="Components" unique_id=1622571025]
+script = ExtResource("7_rdc6l")
+metadata/_custom_type_script = "uid://6a6srojgh7ip"
+
+[node name="Gun" parent="." unique_id=1254343363 instance=ExtResource("7_kjyqo")]
+data = ExtResource("8_uia4o")
+is_player = true

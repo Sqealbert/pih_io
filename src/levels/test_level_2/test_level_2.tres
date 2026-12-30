@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://mm1dbyax431h"]
+
+[ext_resource type="Script" uid="uid://cmi5bwgl3fav2" path="res://src/levels/level_data.gd" id="1_m3ing"]
+
+[resource]
+script = ExtResource("1_m3ing")
+level_name = "Test Level 2"
+scene_path = "uid://d3evl3not05pc"
+metadata/_custom_type_script = "uid://cmi5bwgl3fav2"

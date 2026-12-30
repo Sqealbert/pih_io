@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d3evl3not05pc"]
+
+[ext_resource type="Texture2D" uid="uid://d1fmy1jueywuw" path="res://assets/placeholder_assets/pih.png" id="1_vnt2m"]
+
+[node name="TestLevel2" type="Node2D" unique_id=545166705]
+
+[node name="Pih" type="Sprite2D" parent="." unique_id=307681104]
+position = Vector2(840, 261)
+texture = ExtResource("1_vnt2m")

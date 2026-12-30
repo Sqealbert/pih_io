@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cgw664a1bkii4"]
+
+[ext_resource type="Script" uid="uid://cugbq7kihpxt4" path="res://src/gameplay/shooting/bullets/base_bullet.gd" id="1_b130q"]
+
+[node name="BaseBullet" type="Area2D" unique_id=2304622]
+script = ExtResource("1_b130q")
